@@ -12,9 +12,9 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const clone = o => JSON.parse(JSON.stringify(o));
 
-const APP_VERSION = '1.21.0';
+const APP_VERSION = '1.22.0';
 const LIB = {
-  hf: 'lib/hyperformula.full.min.js',
+  hf: 'lib/hyperformula.full.min.js', x365: 'lib/excel365.js',
   xlsx: 'lib/xlsx-style.bundle.js',
   jszip: 'lib/jszip.min.js',
   pdfjs: 'lib/pdfjs/pdf.min.mjs', pdfWorker: 'lib/pdfjs/pdf.worker.min.mjs', pdflib: 'lib/pdf-lib.min.js',
@@ -1753,7 +1753,7 @@ const FR2EN = {
   'NB.SI.ENS': 'COUNTIFS', 'MOYENNE.SI': 'AVERAGEIF', 'MOYENNE.SI.ENS': 'AVERAGEIFS', 'MAX.SI.ENS': 'MAXIFS', 'MIN.SI.ENS': 'MINIFS', 'MEDIANE': 'MEDIAN',
   'GRANDE.VALEUR': 'LARGE', 'PETITE.VALEUR': 'SMALL', 'RANG': 'RANK', 'EQUATION.RANG': 'RANK', 'ECARTYPE': 'STDEV', 'ECARTYPEP': 'STDEVP',
   'ECARTYPE.STANDARD': 'STDEV.S', 'ECARTYPE.PEARSON': 'STDEV.P', 'VAR.P': 'VARP', 'VAR.P.N': 'VAR.P', 'COEFFICIENT.CORRELATION': 'CORREL',
-  'PENTE': 'SLOPE', 'COEFFICIENT.DETERMINATION': 'RSQ', 'ORDONNEE.ORIGINE': 'INTERCEPT', 'PREVISION': 'FORECAST', 'PREVISION.LINEAIRE': 'FORECAST',
+  'PENTE': 'SLOPE', 'COEFFICIENT.DETERMINATION': 'RSQ', 'ORDONNEE.ORIGINE': 'INTERCEPT', 'PREVISION': 'FORECAST', 'PREVISION.LINEAIRE': 'FORECAST', 'PREVISION.ETS': 'FORECAST.ETS',
   'ECART.MOYEN': 'AVEDEV', 'MOYENNE.GEOMETRIQUE': 'GEOMEAN', 'MOYENNE.HARMONIQUE': 'HARMEAN', 'CENTILE': 'PERCENTILE', 'CENTILE.INCLURE': 'PERCENTILE',
   'QUARTILE.INCLURE': 'QUARTILE', 'MODE.SIMPLE': 'MODE', 'CENTREE.REDUITE': 'STANDARDIZE', 'COVARIANCE': 'COVAR', 'LOI.NORMALE': 'NORMDIST',
   'LOI.NORMALE.N': 'NORM.DIST', 'LOI.NORMALE.INVERSE.N': 'NORM.INV', 'NB.VALEURS.UNIQUES': 'COUNTUNIQUE', 'MAXA': 'MAXA', 'MINA': 'MINA',
@@ -1764,7 +1764,7 @@ const FR2EN = {
   'CONCATENER': 'CONCATENATE', 'JOINDRE.TEXTE': 'TEXTJOIN', 'GAUCHE': 'LEFT', 'DROITE': 'RIGHT', 'STXT': 'MID', 'NBCAR': 'LEN', 'MAJUSCULE': 'UPPER',
   'MINUSCULE': 'LOWER', 'NOMPROPRE': 'PROPER', 'SUPPRESPACE': 'TRIM', 'EPURAGE': 'CLEAN', 'SUBSTITUE': 'SUBSTITUTE', 'REMPLACER': 'REPLACE',
   'CHERCHE': 'SEARCH', 'TROUVE': 'FIND', 'TEXTE': 'TEXT', 'CNUM': 'VALUE', 'CAR': 'CHAR', 'UNICAR': 'UNICHAR', 'FORMULETEXTE': 'FORMULATEXT',
-  'DIVISER': 'SPLIT',
+  'DIVISER': 'SPLIT', 'FRACTIONNER.TEXTE': 'TEXTSPLIT', 'TEXTE.AVANT': 'TEXTBEFORE', 'TEXTE.APRES': 'TEXTAFTER', 'CTXT': 'FIXED',
   // dates
   'AUJOURDHUI': 'TODAY', 'MAINTENANT': 'NOW', 'ANNEE': 'YEAR', 'MOIS': 'MONTH', 'JOUR': 'DAY', 'HEURE': 'HOUR', 'SECONDE': 'SECOND', 'TEMPS': 'TIME',
   'TEMPSVAL': 'TIMEVALUE', 'DATEVAL': 'DATEVALUE', 'JOURSEM': 'WEEKDAY', 'NO.SEMAINE': 'WEEKNUM', 'NO.SEMAINE.ISO': 'ISOWEEKNUM', 'MOIS.DECALER': 'EDATE',
@@ -1774,15 +1774,18 @@ const FR2EN = {
   'RECHERCHEV': 'VLOOKUP', 'RECHERCHEH': 'HLOOKUP', 'RECHERCHE': 'LOOKUP', 'RECHERCHEX': 'XLOOKUP', 'EQUIV': 'MATCH', 'EQUIVX': 'XMATCH',
   'DECALER': 'OFFSET', 'CHOISIR': 'CHOOSE', 'COLONNE': 'COLUMN', 'COLONNES': 'COLUMNS', 'LIGNE': 'ROW', 'LIGNES': 'ROWS', 'ADRESSE': 'ADDRESS',
   'LIEN_HYPERTEXTE': 'HYPERLINK', 'FILTRE': 'FILTER', 'TRIER': 'SORT', 'FEUILLE': 'SHEET', 'FEUILLES': 'SHEETS',
+  // tableaux dynamiques (Excel 365) ; LET, LAMBDA, MAP, REDUCE, SCAN, BYROW, BYCOL, MAKEARRAY, UNIQUE et SEQUENCE gardent leur nom
+  'ASSEMB.V': 'VSTACK', 'ASSEMB.H': 'HSTACK', 'PRENDRE': 'TAKE', 'EXCLURE': 'DROP', 'CHOISIRCOLS': 'CHOOSECOLS', 'CHOISIRLIGNES': 'CHOOSEROWS',
+  'TRIERPAR': 'SORTBY', 'DANSCOL': 'TOCOL', 'DANSLIGNE': 'TOROW', 'ORGA.LIGNES': 'WRAPROWS', 'ORGA.COLS': 'WRAPCOLS', 'ETENDRE': 'EXPAND',
   // informations
   'ESTVIDE': 'ISBLANK', 'ESTNUM': 'ISNUMBER', 'ESTTEXTE': 'ISTEXT', 'ESTERREUR': 'ISERROR', 'ESTERR': 'ISERR', 'ESTNA': 'ISNA', 'ESTLOGIQUE': 'ISLOGICAL',
-  'ESTPAIR': 'ISEVEN', 'ESTIMPAIR': 'ISODD', 'ESTNONTEXTE': 'ISNONTEXT', 'ESTREF': 'ISREF', 'ESTFORMULE': 'ISFORMULA',
+  'EST.PAIR': 'ISEVEN', 'EST.IMPAIR': 'ISODD', 'ESTPAIR': 'ISEVEN', 'ESTIMPAIR': 'ISODD', 'ESTNONTEXTE': 'ISNONTEXT', 'ESTREF': 'ISREF', 'ESTFORMULE': 'ISFORMULA',
   // finances
   'VPM': 'PMT', 'VA': 'PV', 'VC': 'FV', 'TAUX': 'RATE', 'NPM': 'NPER', 'VAN': 'NPV', 'PRINCPER': 'PPMT', 'INTPER': 'IPMT', 'AMORLIN': 'SLN',
   'TAUX.EFFECTIF': 'EFFECT', 'TAUX.NOMINAL': 'NOMINAL', 'CUMUL.INTER': 'CUMIPMT', 'CUMUL.PRINCPER': 'CUMPRINC', 'VAN.PAIEMENTS': 'XNPV'
 };
 // Noms secondaires : acceptés à la saisie, mais la formule s'affiche avec le nom principal.
-const FR_ALIASES = new Set(['EQUATION.RANG', 'PREVISION.LINEAIRE', 'CENTILE.INCLURE', 'QUARTILE.INCLURE', 'MODE.SIMPLE']);
+const FR_ALIASES = new Set(['EQUATION.RANG', 'PREVISION.LINEAIRE', 'CENTILE.INCLURE', 'QUARTILE.INCLURE', 'MODE.SIMPLE', 'ESTPAIR', 'ESTIMPAIR']);
 const EN2FR = Object.fromEntries(Object.entries(FR2EN).filter(([f]) => !FR_ALIASES.has(f)).map(([f, e]) => [e, f]));
 
 function outsideStrings(f, fn) { return f.split('"').map((p, i) => i % 2 ? p : fn(p)).join('"'); }
@@ -1939,11 +1942,12 @@ function registerExtraFunctions(M) {
     sort(ast, state) {
       return this.runFunction(ast.args, state, this.metadata('SORT'), (rng, idx = 1, order = 1, byCol = false) => {
         let rows = rng.data.map(r => r.slice());
-        if (byCol) rows = rows[0].map((_, c) => rows.map(r => r[c]));
-        const k = Math.trunc(idx) - 1;
+        if (byCol === true) rows = rows[0].map((_, c) => rows.map(r => r[c]));
+        if (typeof order !== 'number' || !order) order = 1;   // argument laissé vide : ordre croissant
+        const k = Math.trunc(typeof idx === 'number' && idx ? idx : 1) - 1;
         if (k < 0 || k >= rows[0].length) return VAL();
         rows.sort((a, b) => order < 0 ? -cmp(a[k], b[k]) : cmp(a[k], b[k]));
-        const res = byCol ? rows[0].map((_, i) => rows.map(r => r[i])) : rows;
+        const res = byCol === true ? rows[0].map((_, i) => rows.map(r => r[i])) : rows;
         return SimpleRangeValue.onlyValues(res.map(r => r.map(v => isEmpty(v) ? 0 : v)));
       });
     }
@@ -2113,22 +2117,29 @@ function registerExtraFunctions(M) {
 async function ensureHF() {
   if (SH.hf) return true;
   await loadScript(LIB.hf);
-  const HFm = window.HyperFormula;
+  // Excel 365 (LET, LAMBDA, tableaux dynamiques, références de tableau) : facultatif, le tableur marche sans
+  try { await loadScript(LIB.x365); } catch (e) { console.warn('Excel 365 indisponible', e); }
+  const HFm = window.HyperFormula, XL = window.Excel365;
   registerExtraFunctions(HFm);
+  if (XL) XL.enregistrer(HFm);
+  // calcul matriciel comme Excel 365 : =A1:A3*2 déborde, SOMME.SI.ENS accepte une liste de critères
+  const base = { licenseKey: 'gpl-v3', maxRows: MAX_ROWS, maxColumns: MAX_COLS, useArrayArithmetic: true };
   try {
-    SH.hf = HFm.buildEmpty({ licenseKey: 'gpl-v3', decimalSeparator: ',', thousandSeparator: '', functionArgSeparator: ';', arrayColumnSeparator: ';', arrayRowSeparator: '|', maxRows: MAX_ROWS, maxColumns: MAX_COLS });
+    SH.hf = HFm.buildEmpty({ ...base, decimalSeparator: ',', thousandSeparator: '', functionArgSeparator: ';', arrayColumnSeparator: ';', arrayRowSeparator: '|' });
     SH.fr = true;
-  } catch { SH.hf = HFm.buildEmpty({ licenseKey: 'gpl-v3', maxRows: MAX_ROWS, maxColumns: MAX_COLS }); SH.fr = false; }
+  } catch { SH.hf = HFm.buildEmpty(base); SH.fr = false; }
+  if (XL) { try { SH.x365 = XL.installer(HFm, SH.hf); } catch (e) { console.warn('Excel 365 non branché', e); SH.x365 = null; } }
   SH.sid = SH.hf.getSheetId(SH.hf.addSheet('Feuille1'));
   try { SH.hf.on('valuesUpdated', onHFValues); } catch { SH.noEvents = true; }
   return true;
 }
 // Une cellule au format Texte garde exactement ce qui est tapé (« 0612… », « 10045822 »).
-const hfVal = x => x && x.f && x.f.n === 'txt' && x.v !== '' && String(x.v)[0] !== '=' ? "'" + String(x.v).replace(/^'/, '') : toHF(x ? x.v : '');
-function toHF(raw) {
+// si, r, c : feuille et case (pour les références de tableau [@Col] et la taille des débordements)
+const hfVal = (x, si, r, c) => x && x.f && x.f.n === 'txt' && x.v !== '' && String(x.v)[0] !== '=' ? "'" + String(x.v).replace(/^'/, '') : toHF(x ? x.v : '', si, r, c);
+function toHF(raw, si, r, c) {
   if (raw == null || raw === '') return null;
   const s = String(raw);
-  if (s[0] === '=') return '=' + (SH.fr ? frNamesToEn(s.slice(1)) : frToExcel(s.slice(1)));
+  if (s[0] === '=') { const f = '=' + (SH.fr ? frNamesToEn(s.slice(1)) : frToExcel(s.slice(1))); return si == null ? f : x365F(f, si, r, c); }
   if (s[0] === "'") return s;
   if (/^(VRAI|FAUX)$/i.test(s.trim())) return /^VRAI$/i.test(s.trim());
   const n = parseNum(s);
@@ -2159,19 +2170,27 @@ function ensureSheets(doc) {
 }
 const refName = n => /^[A-Za-zÀ-ÿ_][A-Za-z0-9À-ÿ_.]*$/.test(n) ? n : `'${n.replace(/'/g, "''")}'`;
 // Contenu d'une feuille pour le moteur : seulement jusqu'à la dernière case remplie.
-function sheetData(sh) {
+function sheetData(sh, si) {
   const data = [], cells = sh.cells;
   for (const k in cells) {
     const x = cells[k]; if (x.v === '' || x.v == null) continue;
     const p = parseAddr(k); if (!p || p.r >= sh.rows || p.c >= sh.cols) continue;
-    (data[p.r] ||= [])[p.c] = hfVal(x);
+    (data[p.r] ||= [])[p.c] = hfVal(x, si, p.r, p.c);
   }
   for (let r = 0; r < data.length; r++) { const row = data[r] ||= []; for (let c = 0; c < row.length; c++) if (row[c] === undefined) row[c] = null; }
   return data;
 }
-function serToRaw(v) {
+// ctx (facultatif) : { si, ligne, col, prev } pour retrouver la formule d'origine d'une case réécrite pour Excel 365
+function serToRaw(v, ctx) {
   let raw = typeof v === 'number' ? numToRaw(v) : typeof v === 'boolean' ? (v ? 'VRAI' : 'FAUX') : String(v);
-  if (raw[0] === '=') raw = '=' + (SH.fr ? enNamesToFr(raw.slice(1)) : excelToFr(raw.slice(1)));
+  if (raw[0] === '=') {
+    if (SH.x365 && ctx) {
+      const keep = x365Garder(raw, ctx); if (keep != null) return keep;
+      const sh = state.cur.sheets[ctx.si];
+      raw = window.Excel365.deReecrire(raw, { tables: SH.x365t, feuille: sh && sh.name, ligne: ctx.ligne, col: ctx.col, sep: SH.fr ? ';' : ',' });
+    }
+    raw = '=' + (SH.fr ? enNamesToFr(raw.slice(1)) : excelToFr(raw.slice(1)));
+  }
   return raw;
 }
 // Une date reste écrite en date (22/10/2026) même quand le moteur la renvoie en nombre.
@@ -2184,11 +2203,14 @@ function markDates(sh) {
   Object.values(sh.cells).forEach(x => { const v = String(x.v || ''); if (v && v[0] !== '=' && !(x.f && x.f.n) && parseNum(v) == null && parseDate(v) != null) (x.f ||= {}).n = 'date'; });
 }
 function cellsFromHF(id, old, fmts) {
-  const cells = {};
+  const cells = {}, si = SH.ids ? SH.ids.indexOf(id) : -1;
+  if (SH.x365) x365Tables();
   (SH.hf.getSheetSerialized(id) || []).forEach((row, ri) => (row || []).forEach((v, ci) => {
     if (v == null || v === '') return;
+    // case remplie par le débordement d'une formule voisine (=TRIER(…), =A1:A3*2…) : recalculée, pas recopiée
+    if (!(typeof v === 'string' && v[0] === '=') && SH.hf.isCellPartOfArray({ sheet: id, row: ri, col: ci })) return;
     const k = addr(ri, ci);
-    cells[k] = { v: serToRaw(v), f: fmts ? {} : clone((old[k] && old[k].f) || {}) };
+    cells[k] = { v: serToRaw(v, si >= 0 ? { si, ligne: ri, col: ci, prev: old[k] } : null), f: fmts ? {} : clone((old[k] && old[k].f) || {}) };
   }));
   if (!fmts) Object.entries(old).forEach(([k, x]) => { if (!cells[k] && x.f && Object.keys(x.f).length) cells[k] = { v: '', f: clone(x.f) }; });
   return fmts ? cells : fixDates(cells);
@@ -2215,12 +2237,94 @@ function loadHF() {
   const cur = state.cur, hf = SH.hf;
   SH.muteVals = true;
   try {
+    if (SH.x365) { window.Excel365.definirNoms(SH.x365, []); SH.x365.aCorriger.clear(); SH.x365.tailles.clear(); }   // anciens noms : plus évalués pendant le vidage
     hf.getSheetNames().forEach(n => hf.removeSheet(hf.getSheetId(n)));
     SH.ids = cur.sheets.map(sh => hf.getSheetId(hf.addSheet(sh.name)));
     loadNames();
-    hf.batch(() => cur.sheets.forEach((sh, i) => hf.setSheetContent(SH.ids[i], sheetData(sh))));
+    hf.batch(() => cur.sheets.forEach((sh, i) => hf.setSheetContent(SH.ids[i], sheetData(sh, i))));
+    x365Respill();
   } finally { SH.muteVals = false; }
   SH.sid = SH.ids[cur.active]; SH.valsDirty = true;
+}
+/* --- Excel 365 : références de tableau (tblDevis[Montant HT], [@Col]), débordements (A2#),
+   LET, LAMBDA et noms LAMBDA. La formule gardée dans la case reste celle d'Excel ; seule la copie
+   donnée au moteur est réécrite (lib/excel365.js). */
+function x365Tables() {
+  const cur = state.cur, m = new Map();
+  (cur.tables || []).forEach(t => {
+    const o = rangeObj(t.ref); if (!o || !t.nom || !Array.isArray(t.cols) || !cur.sheets.some(s => s.name === t.s)) return;
+    m.set(t.nom.toUpperCase(), { nom: t.nom, feuille: t.s, r0: o.r1, c0: o.c1, r1: o.r2, c1: o.c2, cols: t.cols, entete: t.entete !== false, totaux: !!t.totaux });
+  });
+  return SH.x365t = m;
+}
+// Après le chargement des noms : ce qui déclenche la réécriture d'une formule
+function x365Prep() {
+  const R = SH.x365; if (!R) { SH.x365re = null; return; }
+  const XL = window.Excel365, tables = x365Tables();
+  SH.x365l = new Set(R.lambdas.keys());
+  SH.x365d = new Set([...R.noms].filter(([, a]) => a && a.type === 'FUNCTION_CALL').map(([k]) => k));
+  SH.x365n = new Set(Object.keys(state.cur.names || {}).map(n => n.toUpperCase()));
+  const mots = [...XL.DYN, ...SH.x365l, ...SH.x365d, ...[...tables.values()].map(t => t.nom)].map(w => w.replace(/[.\\$^*+?()[\]{}|]/g, '\\$&'));
+  SH.x365re = new RegExp('[\\[#]|(?<![\\w.À-ÿ])(?:' + mots.join('|') + ')(?![\\w.À-ÿ])', 'i');
+}
+function x365Ctx(si, r, c) {
+  const R = SH.x365, sh = state.cur.sheets[si];
+  return { tables: SH.x365t, feuille: sh ? sh.name : '', ligne: r, col: c, sep: SH.fr ? ';' : ',', taille: (sh && sh.sp && sh.sp[addr(r, c)]) || [1, 1],
+    lambdas: SH.x365l, nomsDyn: SH.x365d, deps: n => window.Excel365.dependancesLambda(R, n, SH.x365n) };
+}
+// f : formule du moteur (noms anglais) ; renvoyée telle quelle si elle n'utilise rien d'Excel 365
+function x365F(f, si, r, c) {
+  if (!SH.x365 || !SH.x365re || !SH.x365re.test(f)) return f;
+  try { return window.Excel365.reecrire(f, x365Ctx(si, r, c)); } catch (e) { console.warn('Formule non réécrite', f, e); return f; }
+}
+// Calcul ponctuel (règle de mise en forme, liste déroulante) : tout le tableau, sans taille de débordement
+function x365Calc(f, r, c) {
+  if (!SH.x365 || !SH.x365re || !SH.x365re.test(f)) return f;
+  try { return window.Excel365.reecrire(f, { ...x365Ctx(state.cur.active, r == null ? -1 : r, c == null ? -1 : c), sansEnveloppe: true }); } catch { return f; }
+}
+// Taille de débordement inconnue d'avance : la formule est relancée avec la taille trouvée au calcul
+function x365Respill() {
+  const R = SH.x365; if (!R || !R.aCorriger.size || SH.x365busy || !SH.ids) return;
+  SH.x365busy = true;
+  try {
+    for (let tour = 0; tour < 10 && R.aCorriger.size; tour++) {
+      const ks = [...R.aCorriger]; R.aCorriger.clear();
+      SH.hf.batch(() => ks.forEach(k => {
+        const [sid, row, col] = k.split('!').map(Number), si = SH.ids.indexOf(sid); if (si < 0) return;
+        const sh = state.cur.sheets[si], a = addr(row, col), x = sh.cells[a], t = R.tailles.get(k);
+        if (!x || String(x.v)[0] !== '=' || !t) return;
+        sh.sp ||= {};
+        if (t[0] === 1 && t[1] === 1) delete sh.sp[a]; else sh.sp[a] = t;
+        SH.hf.setCellContents({ sheet: sid, row, col }, [[hfVal(x, si, row, col)]]);
+      }));
+    }
+  } catch (e) { console.warn('Débordements', e); }
+  finally { SH.x365busy = false; R.aCorriger.clear(); }
+}
+// Après une insertion ou suppression de lignes ou de colonnes : le moteur a décalé ses noms-formules,
+// on reprend leur texte, puis la couche Excel 365 relit tous les noms (plages décalées, tableaux…)
+function x365SyncNoms() {
+  const R = SH.x365; if (!R) return;
+  Object.entries(state.cur.names || {}).forEach(([n, nm]) => {
+    if (!nm || !nm.f || R.lambdas.has(n.toUpperCase())) return;
+    try {
+      const g = SH.hf.getNamedExpressionFormula(n); if (!g) return;
+      const f = window.Excel365.deReecrire(g, { sep: SH.fr ? ';' : ',' });
+      nm.f = '=' + (SH.fr ? enNamesToFr(f.slice(1)) : excelToFr(f.slice(1)));
+    } catch {}
+  });
+  x365Tables();
+  try { window.Excel365.definirNoms(R, nameDefs()); } catch (e) { console.warn('Noms Excel 365', e); }
+  x365Prep();
+}
+// Formule relue dans le moteur : si elle n'a pas changé, on garde le texte d'origine (références de tableau comprises)
+function x365Garder(raw, ctx) {
+  const prev = ctx.prev; if (!prev || String(prev.v)[0] !== '=') return null;
+  try {
+    const plain = toHF(prev.v), rew = toHF(prev.v, ctx.si, ctx.ligne, ctx.col);
+    if (rew === plain) return null;
+    return SH.hf.normalizeFormula(rew) === raw ? prev.v : null;
+  } catch { return null; }
 }
 /* --- grille virtuelle
    Seules les lignes et colonnes à l'écran (plus une marge) existent dans la page : une feuille
@@ -2735,7 +2839,7 @@ function cfMatch(rule, v, txt, ctx, r, c) {
       try {
         const f = String(rule.a).replace(/^=/, '');
         const sh = shiftFormula(f, r - rule.r1, c - rule.c1);
-        const res = SH.hf.calculateFormula('=' + (SH.fr ? frNamesToEn(sh) : frToExcel(sh)), SH.sid);
+        const res = SH.hf.calculateFormula(x365Calc('=' + (SH.fr ? frNamesToEn(sh) : frToExcel(sh)), r, c), SH.sid);
         return res === true || (typeof res === 'number' && res !== 0);
       } catch { return false; }
     }
@@ -2812,7 +2916,7 @@ function computeCF() {
    la structure ('meta'), et au plus trois copies complètes, pour rester rapide et sobre en mémoire. */
 const BIG = 20000;
 const bigSheet = () => (SH.nc || 0) > BIG;
-const metaOf = () => JSON.stringify({ rows: state.cur.rows, cols: state.cur.cols, colW: state.cur.colW, hid: state.cur.hid, cf: state.cur.cf, charts: state.cur.charts });
+const metaOf = () => JSON.stringify({ rows: state.cur.rows, cols: state.cur.cols, colW: state.cur.colW, hid: state.cur.hid, cf: state.cur.cf, charts: state.cur.charts, tables: state.cur.tables });
 function regionKeys(R) {
   const cells = state.cur.cells, out = [], area = (R.r2 - R.r1 + 1) * (R.c2 - R.c1 + 1);
   if (area <= (SH.nc || 0) + 5000) { for (let r = R.r1; r <= R.r2; r++) for (let c = R.c1; c <= R.c2; c++) { const k = addr(r, c); if (k in cells) out.push(k); } }
@@ -2821,7 +2925,7 @@ function regionKeys(R) {
 }
 function snap(R) {
   const cur = state.cur;
-  if (R == null || !bigSheet()) return JSON.stringify({ cells: cur.cells, rows: cur.rows, cols: cur.cols, colW: cur.colW, hid: cur.hid, cf: cur.cf, charts: cur.charts });
+  if (R == null || !bigSheet()) return JSON.stringify({ cells: cur.cells, rows: cur.rows, cols: cur.cols, colW: cur.colW, hid: cur.hid, cf: cur.cf, charts: cur.charts, tables: cur.tables });
   if (R === 'meta') return { meta: metaOf() };
   R = { r1: Math.max(0, R.r1), r2: Math.max(R.r1, R.r2), c1: Math.max(0, R.c1), c2: Math.max(R.c1, R.c2) };
   const part = {}; regionKeys(R).forEach(k => { part[k] = cur.cells[k]; });
@@ -2855,7 +2959,7 @@ function restorePart(e) {
   if (dims) buildGrid();
   if (SH.hf && keys.size) {
     if (keys.size > 50000) loadHF();
-    else batch(() => keys.forEach(k => { const p = parseAddr(k); if (p) SH.hf.setCellContents({ sheet: SH.sid, row: p.r, col: p.c }, [[hfVal(cur.cells[k])]]); }));
+    else batch(() => keys.forEach(k => { const p = parseAddr(k); if (p) SH.hf.setCellContents({ sheet: SH.sid, row: p.r, col: p.c }, [[hfVal(cur.cells[k], cur.active, p.r, p.c)]]); }));
   }
   afterChange(); applyFilters(); applyFreeze(); select(Math.min(SH.sel.r, cur.rows - 1), Math.min(SH.sel.c, cur.cols - 1));
 }
@@ -2890,9 +2994,9 @@ function applyRaw(r, c, raw) {
     if (raw[0] !== '=' && !cell.f.n) { const t = raw.trim(); if (t.endsWith('%') && parseNum(t) != null) cell.f.n = 'pct'; else if (t.endsWith('€') && parseNum(t) != null) cell.f.n = 'eur'; else { const m = /^([$£¥])\s*(-?[\d\s.,]+)$|^(-?[\d\s.,]+)\s*([$£¥]|CHF)$/.exec(t); if (m) { const sym = m[1] || m[4], num = m[2] || m[3]; const code = { $: 'USD', '£': 'GBP', '¥': 'JPY', CHF: 'CHF' }[sym]; if (code && parseNum(num) != null) { cell.f.n = 'cur:' + code; cell.v = raw = numToRaw(parseNum(num)); } } } }
     if (!cell.f.n && (raw[0] === '=' ? DATE_FN.test(raw) : parseNum(raw) == null && parseDate(raw) != null)) cell.f.n = 'date';
   }
-  if (SH.hf) SH.hf.setCellContents({ sheet: SH.sid, row: r, col: c }, [[hfVal(cells[k] || { v: raw })]]);
+  if (SH.hf) SH.hf.setCellContents({ sheet: SH.sid, row: r, col: c }, [[hfVal(cells[k] || { v: raw }, state.cur.active, r, c)]]);
 }
-function afterChange() { SH.vver = (SH.vver || 0) + 1; if (SH.noEvents) SH.valsDirty = true; renderValues(); updateFx(); updateSelStatus(); updateSheetTools(); scheduleSave(); }
+function afterChange() { x365Respill(); SH.vver = (SH.vver || 0) + 1; if (SH.noEvents) SH.valsDirty = true; renderValues(); updateFx(); updateSelStatus(); updateSheetTools(); scheduleSave(); }
 function setRaw(r, c, raw) { pushHist({ r1: r, r2: r, c1: c, c2: c }); applyRaw(r, c, raw); afterChange(); }
 function batch(fn) { if (SH.hf) SH.hf.batch(fn); else fn(); }
 // Très grande sélection (plus d'un million de cases, par exemple Ctrl+A sur un gros classeur) :
@@ -2917,7 +3021,7 @@ function setFmt(key, val) {
     const k = addr(r, c), x = state.cur.cells[k] || (state.cur.cells[k] = { v: '', f: {} }); x.f ||= {};
     if (val) x.f[key] = val; else delete x.f[key];
     if (!x.v && !Object.keys(x.f).length) delete state.cur.cells[k];
-    if (key === 'n' && x.v !== '' && SH.hf) SH.hf.setCellContents({ sheet: SH.sid, row: r, col: c }, [[hfVal(x)]]);
+    if (key === 'n' && x.v !== '' && SH.hf) SH.hf.setCellContents({ sheet: SH.sid, row: r, col: c }, [[hfVal(x, state.cur.active, r, c)]]);
   });
   afterChange();
 }
@@ -3090,7 +3194,22 @@ const FNS = [
   ['TAUX', 'TAUX(nb_périodes;paiement;va)', 'Taux d\'intérêt', 'Finances'],
   ['ESTVIDE', 'ESTVIDE(cellule)', 'Vrai si la cellule est vide', 'Informations'],
   ['ESTNUM', 'ESTNUM(valeur)', 'Vrai si c\'est un nombre', 'Informations'],
-  ['ESTERREUR', 'ESTERREUR(valeur)', 'Vrai si c\'est une erreur', 'Informations']
+  ['ESTERREUR', 'ESTERREUR(valeur)', 'Vrai si c\'est une erreur', 'Informations'],
+  ['LET', 'LET(nom;valeur;…;calcul)', 'Donne un nom à un calcul intermédiaire', 'Tableaux dynamiques'],
+  ['LAMBDA', 'LAMBDA(paramètre;…;calcul)', 'Crée une fonction (à nommer, ou pour MAP, REDUCE…)', 'Tableaux dynamiques'],
+  ['MAP', 'MAP(tableau;LAMBDA(x;…))', 'Applique une fonction à chaque valeur', 'Tableaux dynamiques'],
+  ['REDUCE', 'REDUCE(départ;tableau;LAMBDA(acc;x;…))', 'Cumule les valeurs une à une', 'Tableaux dynamiques'],
+  ['SCAN', 'SCAN(départ;tableau;LAMBDA(acc;x;…))', 'Cumul pas à pas (toutes les étapes)', 'Tableaux dynamiques'],
+  ['BYROW', 'BYROW(tableau;LAMBDA(ligne;…))', 'Un résultat par ligne', 'Tableaux dynamiques'],
+  ['ASSEMB.V', 'ASSEMB.V(tableau1;tableau2;…)', 'Empile des tableaux les uns sous les autres', 'Tableaux dynamiques'],
+  ['ASSEMB.H', 'ASSEMB.H(tableau1;tableau2;…)', 'Place des tableaux côte à côte', 'Tableaux dynamiques'],
+  ['PRENDRE', 'PRENDRE(tableau;lignes;[colonnes])', 'Garde les premières (ou dernières) lignes', 'Tableaux dynamiques'],
+  ['EXCLURE', 'EXCLURE(tableau;lignes;[colonnes])', 'Retire les premières (ou dernières) lignes', 'Tableaux dynamiques'],
+  ['CHOISIRCOLS', 'CHOISIRCOLS(tableau;n°1;…)', 'Garde certaines colonnes', 'Tableaux dynamiques'],
+  ['TRIERPAR', 'TRIERPAR(tableau;clé;[ordre])', 'Trie selon une autre colonne', 'Tableaux dynamiques'],
+  ['FRACTIONNER.TEXTE', 'FRACTIONNER.TEXTE(texte;séparateur)', 'Découpe un texte en plusieurs cases', 'Tableaux dynamiques'],
+  ['TEXTE.AVANT', 'TEXTE.AVANT(texte;délimiteur)', 'Texte avant un délimiteur', 'Tableaux dynamiques'],
+  ['TEXTE.APRES', 'TEXTE.APRES(texte;délimiteur)', 'Texte après un délimiteur', 'Tableaux dynamiques']
 ];
 const KEYS = [['=', '='], ['SOMME(', 'SOMME', 'fn'], ['SI(', 'SI', 'fn'], ['(', '('], [')', ')'], [';', ';'], [':', ':'], ['+', '+'], ['-', '−'], ['*', '×'], ['/', '÷'], ['"', '" "'], ['%', '%'], ['$', '$'], ['>', '>'], ['<', '<'], ['__fn', 'ƒ Fonctions', 'fn'], ['__no', 'Annuler', 'no'], ['__ok', 'Valider', 'ok']];
 $('#fxkRow').innerHTML = KEYS.map(([v, l, c]) => `<button class="fxk ${c || ''}" data-k="${esc(v)}">${esc(l)}</button>`).join('');
@@ -3808,7 +3927,7 @@ function ddValues(f) {
   const src = String(f.dd);
   if (src[0] === '=' && SH.hf) {
     try {
-      const res = SH.hf.calculateFormula('=' + (SH.fr ? frNamesToEn(src.slice(1)) : frToExcel(src.slice(1))), SH.sid);
+      const res = SH.hf.calculateFormula(x365Calc('=' + (SH.fr ? frNamesToEn(src.slice(1)) : frToExcel(src.slice(1)))), SH.sid);
       const flat = Array.isArray(res) ? res.flat() : [res];
       return [...new Set(flat.filter(v => v != null && v !== '' && typeof v !== 'object').map(v => typeof v === 'number' ? numToRaw(v) : typeof v === 'boolean' ? (v ? 'VRAI' : 'FAUX') : String(v)))];
     } catch { return []; }
@@ -3991,14 +4110,33 @@ function openCF(editId) {
 const NAME_RE = /^[A-Za-zÀ-ÿ_][A-Za-z0-9À-ÿ_.]*$/;
 function nameOk(n) { return NAME_RE.test(n) && !/^[A-Za-z]{1,3}\d+$/.test(n) && !/^(VRAI|FAUX|TRUE|FALSE)$/i.test(n) && !/^R\d*C\d*$/i.test(n) && n.length <= 60; }
 function nameFormula(nm) { return `${refName(nm.s)}!${absRef(rangeObj(nm.ref))}`; }
+// Un nom désigne une plage ({ s, ref }) ou une formule ({ f: '=…' }, dont les LAMBDA d'Excel 365).
+function nameDefs() {
+  const R = SH.x365, XL = window.Excel365, defs = [];
+  Object.entries(state.cur.names || {}).forEach(([n, nm]) => {
+    if (nm && nm.f) {
+      let f = '=' + (SH.fr ? frNamesToEn(String(nm.f).replace(/^=/, '')) : frToExcel(String(nm.f).replace(/^=/, '')));
+      if (R) { try { f = XL.reecrire(f, { tables: SH.x365t, nomDef: true }); } catch {} }
+      defs.push({ nom: n, formule: f });
+      return;
+    }
+    if (!state.cur.sheets.some(s => s.name === nm.s) || !rangeObj(nm.ref)) return;
+    defs.push({ nom: n, formule: '=' + nameFormula(nm) });
+  });
+  return defs;
+}
 function loadNames() {
   if (!SH.hf) return;
-  const hf = SH.hf;
+  const hf = SH.hf, R = SH.x365, XL = window.Excel365;
   try { hf.listNamedExpressions().forEach(n => { try { hf.removeNamedExpression(n); } catch {} }); } catch {}
-  Object.entries(state.cur.names || {}).forEach(([n, nm]) => {
-    if (!state.cur.sheets.some(s => s.name === nm.s) || !rangeObj(nm.ref)) return;
-    try { hf.addNamedExpression(n, '=' + nameFormula(nm)); } catch (e) { console.warn('Nom ignoré', n, e); }
+  if (R) x365Tables();
+  const defs = nameDefs();
+  if (R) { try { XL.definirNoms(R, defs); } catch (e) { console.warn('Noms Excel 365', e); } }
+  defs.forEach(d => {
+    if (R && R.lambdas.has(d.nom.toUpperCase())) return;   // les LAMBDA sont appelées directement, sans passer par le moteur
+    try { hf.addNamedExpression(d.nom, d.formule); } catch (e) { console.warn('Nom ignoré', d.nom, e); }
   });
+  x365Prep();
 }
 function defineName(n, sheetName, ref) {
   n = n.trim();
@@ -4013,7 +4151,7 @@ function openNames() {
   commitEdit(false);
   SH.dlg = 'names';
   const cur = state.cur, R = rng(), sname = cur.sheets[cur.active].name;
-  const rows = Object.entries(cur.names).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([n, nm]) => `<div class="cf-it"><b class="nm-n">${esc(n)}</b><button class="linkbtn nm-go" data-go="${esc(n)}">${esc(nm.s)}!${esc(nm.ref)}</button><button class="xbtn" data-nd="${esc(n)}" aria-label="Supprimer">${ic('trash')}</button></div>`).join('');
+  const rows = Object.entries(cur.names).sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([n, nm]) => `<div class="cf-it"><b class="nm-n">${esc(n)}</b>${nm.f ? `<code class="nm-f" title="${esc(nm.f)}">${esc(String(nm.f).length > 60 ? String(nm.f).slice(0, 58) + '…' : nm.f)}</code>` : `<button class="linkbtn nm-go" data-go="${esc(n)}">${esc(nm.s)}!${esc(nm.ref)}</button>`}<button class="xbtn" data-nd="${esc(n)}" aria-label="Supprimer">${ic('trash')}</button></div>`).join('');
   openDlg(dlgHead('Plages nommées') + `<p class="dlg-note">Donnez un nom à une plage pour l'utiliser dans les formules : <code>=SOMME(Ventes)</code>.</p>`
     + (rows ? `<div class="cf-list">${rows}</div><hr class="dlg-hr">` : '')
     + `<label class="dlg-f"><span>Nom</span><input id="nmName" placeholder="Ventes" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></label>
@@ -4812,6 +4950,7 @@ function shiftSheetObjects(op, at) {
   cur.charts = (cur.charts || []).filter(ch => ch.r2 >= ch.r1 && ch.c2 >= ch.c1);
   const sname = cur.sheets[cur.active].name;
   Object.values(state.cur.names || {}).forEach(nm => { if (nm.s !== sname) return; const o = rangeObj(nm.ref); if (!o || !fixR(o)) return; nm.ref = rngRef(o); });
+  (state.cur.tables || []).forEach(t => { if (t.s !== sname) return; const o = rangeObj(t.ref); if (!o || !fixR(o)) return; t.ref = rngRef(o); });
 }
 function structural(op, after) {
   commitEdit(false);
@@ -4844,6 +4983,7 @@ function structural(op, after) {
     const w = {}; Object.entries(cur.colW).forEach(([i, v]) => { if (+i < c || +i >= c + n) w[+i >= c + n ? +i - n : i] = v; }); cur.colW = w;
   }
   for (let k = 0; k < n; k++) shiftSheetObjects(op, isR ? r : c);
+  x365SyncNoms();
   const cells = cellsFromHF(SH.sid, {}, true);
   Object.entries(nf).forEach(([k, f]) => { (cells[k] ||= { v: '', f: {} }).f = f; });
   cur.cells = fixDates(cells);
@@ -7062,12 +7202,14 @@ async function importFile(f) {
       if (R.cut) alertTrunc(title); else toast(`CSV importé : ${(R.maxR + 1).toLocaleString('fr-FR')} lignes.`);
     } else if (['xlsx', 'xlsm', 'xls', 'ods'].includes(ext)) {
       await loadScript(LIB.xlsx);
-      const X = window.XLSX;
+      try { await loadScript(LIB.x365); } catch {}
+      const X = window.XLSX, XL = window.Excel365;
+      const xlF365 = f => '=' + excelToFr(XL ? XL.normaliserFichier(f) : f);
       const wb = ext === 'csv' ? X.read(await f.text(), { type: 'string', FS: guessSep(await f.text()) }) : X.read(await f.arrayBuffer(), { cellFormula: true, cellStyles: true });
       let cut = false;
       const sheets = wb.SheetNames.slice(0, 255).map(name => {
       const ws = wb.Sheets[name];
-      const cells = {};
+      const cells = {}, sp = {};
       let maxR = 0, maxC = 0;
       // Parcours des seules cases présentes (un fichier d'un million de lignes reste rapide à lire).
       for (const key in ws) {
@@ -7076,13 +7218,17 @@ async function importFile(f) {
         const pa = parseAddr(key); if (!pa) continue;
         const { r, c } = pa;
         if (r >= MAX_ROWS || c >= MAX_COLS) { cut = true; continue; }
+        // tableau dynamique : seule la case d'ancrage porte la formule ; les autres sont recalculées (débordement)
+        const arr = cl.F ? rangeObj(String(cl.F)) : null;
+        if (arr && !cl.f && (arr.r1 !== r || arr.c1 !== c)) continue;
+        if (arr && cl.f && (arr.r2 > arr.r1 || arr.c2 > arr.c1)) sp[key] = [arr.r2 - arr.r1 + 1, arr.c2 - arr.c1 + 1];
         let v, fm = {};
-        if (cl.f) v = '=' + excelToFr(cl.f);
+        if (cl.f) v = xlF365(cl.f);
         else if (cl.t === 'n' && cl.z && X.SSF.is_date(cl.z)) { v = fmtDate(cl.v); fm.n = 'date'; }
         else if (cl.t === 'n') { v = numToRaw(cl.v); const z = String(cl.z || ''); if (z.includes('%')) fm.n = 'pct'; else if (z.includes('€')) fm.n = 'eur'; else if (xlCur(z)) fm.n = 'cur:' + xlCur(z); else if (/0\.00/.test(z)) fm.n = 'dec2'; }
         else if (cl.t === 'b') v = cl.v ? 'VRAI' : 'FAUX';
         else if (cl.t === 'd') v = cl.w || String(cl.v);
-        else v = cl.v == null ? '' : String(cl.v);
+        else { v = cl.v == null ? '' : String(cl.v); if (/^['=]/.test(v)) v = "'" + v; }   // texte qui commence par ' ou = : reste du texte
         // (format Texte à part : glissé dans la chaîne ci-dessus, il écrasait formules et nombres par leur valeur brute)
         if (cl.t === 's' && String(cl.z || '') === '@') fm.n = 'txt';
         if (cl.f && cl.z) { const z = String(cl.z); if (z.includes('%')) fm.n = 'pct'; else if (z.includes('€')) fm.n = 'eur'; else if (X.SSF.is_date(z)) fm.n = 'date'; }
@@ -7102,9 +7248,10 @@ async function importFile(f) {
       (ws['!rows'] || []).forEach((rw, i) => { if (rw && rw.hidden && i <= maxR) hid.r.push(i); });
       (ws['!cols'] || []).forEach((cw, i) => { if (cw && cw.hidden && i <= maxC) hid.c.push(i); });
       const colW = {}; (ws['!cols'] || []).slice(0, maxC + 1).forEach((cw, i) => { if (cw && cw.wpx) colW[i] = Math.round(Math.max(40, Math.min(cw.wpx, 420))); else if (cw && cw.wch) colW[i] = Math.round(Math.max(40, Math.min(cw.wch * 7.5, 420))); });
-      return { id: uid(), src: name, name: String(name).replace(/[\[\]:*?\/\\']/g, '').slice(0, 31) || 'Feuille', cells, rows: Math.min(MAX_ROWS, Math.max(60, maxR + 21)), cols: Math.min(MAX_COLS, Math.max(12, maxC + 2)), colW, hid, cf: [], charts: [] };
+      return { id: uid(), src: name, name: String(name).replace(/[\[\]:*?\/\\']/g, '').slice(0, 31) || 'Feuille', cells, ...(Object.keys(sp).length ? { sp } : {}), rows: Math.min(MAX_ROWS, Math.max(60, maxR + 21)), cols: Math.min(MAX_COLS, Math.max(12, maxC + 2)), colW, hid, cf: [], charts: [] };
       });
       let vba = null;
+      const tables = [];
       if (ext === 'xlsm') { try { vba = await readVba(await f.arrayBuffer(), sheets); } catch (err) { console.warn('Macros non lues', err); } }
       if (ext === 'xlsx' || ext === 'xlsm') {
         try {
@@ -7114,19 +7261,23 @@ async function importFile(f) {
             sh.cf = e.cf; sh.charts = e.charts;
             Object.entries(e.fmt).forEach(([k, o]) => { const p = parseAddr(k); if (!p || p.r >= sh.rows || p.c >= sh.cols) return; const x = sh.cells[k] || (sh.cells[k] = { v: '', f: {} }); x.f = { ...o, ...(x.f || {}) }; });
             Object.entries(e.dd).forEach(([k, dd]) => { const x = sh.cells[k] || (sh.cells[k] = { v: '', f: {} }); x.f ||= {}; x.f.dd = dd; });
+            (e.tables || []).forEach(t => tables.push({ ...t, s: sh.name }));
           });
         } catch (err) { console.warn('Compléments Excel ignorés', err); }
       }
       const names = {};
       ((wb.Workbook && wb.Workbook.Names) || []).forEach(n => {
-        if (n.Hidden || n.Sheet != null || !n.Name || /^_/.test(n.Name)) return;
-        const m = /^'?(.+?)'?!(\$?[A-Z]+\$?\d+(?::\$?[A-Z]+\$?\d+)?)$/.exec(String(n.Ref || '')); if (!m) return;
-        const sh = sheets.find(s => s.src === m[1].replace(/''/g, "'")); const o = rangeObj(m[2]);
-        if (sh && o && nameOk(n.Name)) names[n.Name] = { s: sh.name, ref: rngRef(o) };
+        if (n.Hidden || n.Sheet != null || !n.Name || /^_/.test(n.Name) || !nameOk(n.Name)) return;
+        const ref = String(n.Ref || '');
+        const m = /^'?(.+?)'?!(\$?[A-Z]+\$?\d+(?::\$?[A-Z]+\$?\d+)?)$/.exec(ref);
+        const sh = m && sheets.find(s => s.src === m[1].replace(/''/g, "'")); const o = m && rangeObj(m[2]);
+        if (sh && o) { names[n.Name] = { s: sh.name, ref: rngRef(o) }; return; }
+        // nom qui porte une formule : constante, débordement (Feuille!A2#), LAMBDA…
+        if (ref && !/#REF!/.test(ref)) names[n.Name] = { f: xlF365(ref) };
       });
       sheets.forEach(s => { delete s.src; });
       if (wb.SheetNames.length > 255) cut = true;
-      await createDoc('feuille', Object.assign({ title, sheets, active: 0, names }, vba ? { vba } : {}, cut ? { cut: 1 } : {}));
+      await createDoc('feuille', Object.assign({ title, sheets, active: 0, names }, tables.length ? { tables } : {}, vba ? { vba } : {}, cut ? { cut: 1 } : {}));
       const more = wb.SheetNames.length > 255 ? ' (255 premières feuilles)' : '';
       if (cut) alertTrunc(title, more);
       else if (vba) toast('Classeur importé. Ses macros sont conservées telles quelles : Grimoire ne les exécute pas, Excel les retrouvera à l\'enregistrement en .xlsm.');
@@ -8292,7 +8443,7 @@ async function xlsxReadExtras(buf, sheetNames) {
     const name = s.getAttribute('name'); if (!sheetNames.includes(name)) continue;
     const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
     const path = resolve('xl/workbook.xml', wbRels[rid] || ''); const x = P(await get(path)); if (!x) continue;
-    const res = { cf: [], dd: {}, charts: [], fmt: {} };
+    const res = { cf: [], dd: {}, charts: [], fmt: {}, tables: [] };
     if (XF.length) all(x.documentElement, 'c').forEach(c => { const si = +c.getAttribute('s') || 0; const o = XF[si]; if (si && o && Object.keys(o).length) res.fmt[c.getAttribute('r')] = o; });
     // règles
     all(x.documentElement, 'conditionalFormatting').forEach(cf => {
@@ -8311,7 +8462,7 @@ async function xlsxReadExtras(buf, sheetNames) {
         else if (t === 'notContainsBlanks') add('notEmpty');
         else if (t === 'duplicateValues') add('dup');
         else if (t === 'aboveAverage') add(rule.getAttribute('aboveAverage') === '0' ? 'below' : 'above');
-        else if (t === 'expression' && fs[0]) add('formula', { a: '=' + excelToFr(fs[0]) });
+        else if (t === 'expression' && fs[0]) add('formula', { a: '=' + excelToFr(window.Excel365 ? window.Excel365.normaliserFichier(fs[0]) : fs[0]) });
         else if (t === 'colorScale') {
           const cols = all(rule, 'color').map(c => c.getAttribute('rgb'));
           const r2 = { id: uid(), ...o, t: 'scale', hi: nearestColor(cols[cols.length - 1], cols.length === 3 ? 0 : 1) || 'vert' };
@@ -8320,11 +8471,24 @@ async function xlsxReadExtras(buf, sheetNames) {
         }
       });
     });
+    // tableaux structurés (tblDevis…) : nom, plage, colonnes, ligne d'en-tête, ligne de totaux
+    const parts = all(x.documentElement, 'tablePart');
+    if (parts.length) {
+      const srels = await relsOf(path);
+      for (const tp of parts) {
+        const tid = tp.getAttribute('r:id') || tp.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+        const tx = P(await get(resolve(path, srels[tid] || ''))); if (!tx) continue;
+        const t = tx.documentElement, ref = t.getAttribute('ref'), o = rangeObj(ref || ''); if (!o) continue;
+        const cols = all(t, 'tableColumn').map(tc => tc.getAttribute('name') || '');
+        res.tables.push({ nom: t.getAttribute('displayName') || t.getAttribute('name'), ref: rngRef(o), cols,
+          entete: t.getAttribute('headerRowCount') !== '0', totaux: +(t.getAttribute('totalsRowCount') || 0) > 0 });
+      }
+    }
     // listes déroulantes
     all(x.documentElement, 'dataValidation').forEach(dv => {
       if (dv.getAttribute('type') !== 'list') return;
       const f1 = (kids(dv, 'formula1')[0] || {}).textContent || '';
-      const dd = /^".*"$/.test(f1) ? f1.slice(1, -1).split(',').map(v => v.trim()).filter(Boolean) : f1 ? '=' + excelToFr(f1) : null;
+      const dd = /^".*"$/.test(f1) ? f1.slice(1, -1).split(',').map(v => v.trim()).filter(Boolean) : f1 ? '=' + excelToFr(window.Excel365 ? window.Excel365.normaliserFichier(f1) : f1) : null;
       if (!dd) return;
       (dv.getAttribute('sqref') || '').split(/\s+/).forEach(ref => { const o = rangeObj(ref); if (!o) return; for (let r = o.r1; r <= Math.min(o.r2, o.r1 + 999); r++) for (let c = o.c1; c <= o.c2; c++) res.dd[addr(r, c)] = dd; });
     });

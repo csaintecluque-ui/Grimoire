@@ -11,6 +11,8 @@ Suite bureautique personnelle, installable sur téléphone et ordinateur (PWA) :
 - **Styles du document** : Paragraphe → « Modifier les styles… » pour régler Titre 1, Titre 2, Titre 3, Paragraphe et Citation (police, taille, couleur, gras, italique, alignement, espacements), ou les reprendre d'après un paragraphe ; possibilité d'en faire les styles des nouveaux documents. Repris à l'export Word et PDF.
 - **Colonnes** : un passage en 2 ou 3 colonnes (bouton colonnes), exporté en vraie section continue dans Word et relu à l'import.
 - **Suivi des modifications** (Ctrl+Maj+E) : ajouts soulignés en bleu, suppressions barrées en rouge, avec auteur et date ; accepter ou refuser une à une ou en bloc. Conservé à l'import et à l'export Word.
+- **Classeurs Excel 365** : Grimoire calcule les classeurs faits avec Excel 365 — `LET`, `LAMBDA` (y compris récursives et à paramètres facultatifs `[x]`), noms LAMBDA définis dans le Gestionnaire de noms, `MAP`, `REDUCE`, `SCAN`, `BYROW`, `BYCOL`, `ASSEMB.V`, `ASSEMB.H`, `PRENDRE`, `EXCLURE`, `CHOISIRCOLS`, `TRIERPAR`, `FRACTIONNER.TEXTE`, `TEXTE.AVANT`, `TEXTE.APRES`, `PREVISION.ETS`, `CTXT`…, résultats qui débordent sur les cases voisines et références au débordement (`A2#`), tableaux structurés (`tblDevis[Montant HT]`, `[@Client]`, `tblDevis[#En-têtes]`) et noms qui portent une formule. La formule reste écrite comme dans Excel ; seul le moteur de calcul en reçoit une version traduite (`lib/excel365.js`).
+  Limites : à l'export .xlsx, ces formules sont écrites telles quelles, sans les tableaux structurés ni les métadonnées de débordement d'Excel (Excel affichera `#NOM?` ou `@` sur certaines) ; insérer des lignes dans une feuille qui contient un tableau peut remplacer `[@Col]` par l'adresse de la case.
 - **Macros Excel** : un classeur .xlsm garde ses macros VBA telles quelles (Grimoire ne les exécute pas) et les réécrit à l'enregistrement en .xlsm.
 - **Notes rapides** (accueil) : une ligne à taper, Entrée pour l'ajouter ; rappel en un geste (dans 1 h, ce soir, demain, lundi, ou date au choix) avec notification et pastille sur l'icône ; bouton calendrier qui crée l'alarme dans le calendrier du téléphone ; note faite, transformée en document ou supprimée.
 - **Correction automatique** (Réglages) : majuscules, accents et apostrophes oubliés, fautes de frappe, typographie française, remplacements personnels.
@@ -72,10 +74,14 @@ Une appli web ne peut rien écrire elle-même dans le système : Chrome et Edge 
 
 Après toute modification, augmenter `VERSION` dans `sw.js` : les appareils installés proposent alors « Recharger ».
 
+## Tests
+
+`node tests/excel365.test.js` vérifie la couche Excel 365 (LET, LAMBDA, débordements, tableaux structurés) sur le moteur de calcul, sans navigateur.
+
 ## Données
 
 Les documents sont enregistrés dans le navigateur de chaque appareil (IndexedDB). Pour passer d'un appareil à l'autre : *Réglages → Sauvegarder tout*, puis *Restaurer une sauvegarde* sur l'autre appareil.
 
 ## Licences
 
-Bibliothèques incluses dans `lib/` : HyperFormula (GPL v3), SheetJS et xlsx-js-style (Apache 2.0), JSZip (MIT), Mammoth (BSD-2), PDF.js (Apache 2.0, polices standard sous licences Foxit et Liberation jointes dans `lib/pdfjs/standard_fonts/`), pdf-lib (MIT), pdfmake (MIT, police Roboto sous licence Apache 2.0). HyperFormula étant sous GPL v3, ce dépôt public est distribué sous la même licence.
+Bibliothèques incluses dans `lib/` : HyperFormula (GPL v3) et sa couche Excel 365 écrite pour Grimoire (`lib/excel365.js`, même licence), SheetJS et xlsx-js-style (Apache 2.0), JSZip (MIT), Mammoth (BSD-2), PDF.js (Apache 2.0, polices standard sous licences Foxit et Liberation jointes dans `lib/pdfjs/standard_fonts/`), pdf-lib (MIT), pdfmake (MIT, police Roboto sous licence Apache 2.0). HyperFormula étant sous GPL v3, ce dépôt public est distribué sous la même licence.
